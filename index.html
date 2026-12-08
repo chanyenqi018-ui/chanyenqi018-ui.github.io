@@ -2,100 +2,506 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chris Chan · Game Designer · Product Specialist</title>
-<meta name="description" content="Chris Chan, Game Designer and Product Specialist. Résumés, portfolio, Your Light and contacts in one place.">
-<meta name="theme-color" content="#F7F6F3">
-<link rel="canonical" href="https://chanyenqi018-ui.github.io/">
-<link rel="icon" href="assets/photo.jpg">
-<meta property="og:title" content="Chris Chan · Product Specialist">
-<meta property="og:description" content="Résumé, portfolio and contacts.">
-<meta property="og:image" content="https://chanyenqi018-ui.github.io/assets/og-v2.jpg">
-<meta property="og:url" content="https://chanyenqi018-ui.github.io/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Light: Small Steps</title>
+<meta name="description" content="Your Light helps you move toward your dream, one small step at a time. Play Orbit Dash right here.">
+<meta name="theme-color" content="#070A1C">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Your Light: Small Steps">
+<meta property="og:description" content="Your Light helps you move toward your dream, one small step at a time. Play Orbit Dash right here.">
+<meta property="og:image" content="https://yourlight.fun/assets/og.jpg">
+<meta property="og:url" content="https://yourlight.fun/">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#33478F;--peach:#F1A878;--canvas:#F7F6F3;--warm:#FFF1E8;--accent:#93532E;--ink:#18213A;--mute:#5E6880;--line:rgba(51,71,143,.12);
---serif:"Gelasio",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.4;-webkit-font-smoothing:antialiased;min-height:100vh;
-background:radial-gradient(700px 480px at 90% -60px,rgba(241,168,120,.38),rgba(241,168,120,0) 70%),radial-gradient(640px 520px at -10% 22%,rgba(212,220,247,.8),rgba(212,220,247,0) 70%),linear-gradient(180deg,var(--canvas),var(--warm) 65%,var(--canvas))}
-main{max-width:480px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
-a{color:inherit}
-.hero{text-align:center}
-.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid #fff;box-shadow:0 0 0 3px var(--peach),0 18px 40px -12px rgba(147,83,46,.45)}
-h1{font-family:var(--serif);font-weight:500;font-size:34px;margin:18px 0 4px;letter-spacing:-.02em;color:var(--blue)}
-.role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.tag{margin:10px auto 0;max-width:300px;color:var(--mute);font-size:14.5px;line-height:1.45}
-.social{display:flex;justify-content:center;gap:14px;margin:22px 0 0}
-.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--line),0 8px 18px -12px rgba(34,49,106,.4);transition:transform .15s}
-.social a:hover,.social a:focus-visible{transform:translateY(-2px);outline:none;box-shadow:0 0 0 1.5px var(--blue)}
-.social svg{width:22px;height:22px;display:block}
-.links{margin:26px 0 0;display:grid;gap:12px}
-.btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 56px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--line),0 10px 24px -16px rgba(34,49,106,.35);border-radius:999px;color:var(--ink);text-decoration:none;text-align:center;transition:transform .15s,box-shadow .15s}
-.btn:hover,.btn:focus-visible{transform:translateY(-1px);box-shadow:0 0 0 1.5px var(--blue),0 14px 28px -16px rgba(34,49,106,.4);outline:none}
-.btn .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.btn .ic svg{width:22px;height:22px;display:block}
-.btn b{font-weight:600;font-size:16px}
-.btn.primary{background:var(--blue);color:#fff;box-shadow:0 12px 26px -14px rgba(34,49,106,.7)}
-.btn.primary:hover,.btn.primary:focus-visible{box-shadow:0 0 0 2px var(--peach),0 14px 30px -14px rgba(34,49,106,.75)}
-.btn small{display:block;font-size:12.5px;font-weight:400;opacity:.75;margin-top:2px}
-.btn .lbl{display:block;line-height:1.25}
-.show{margin:26px 0 0;padding:18px 16px 16px;background:rgba(255,255,255,.92);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 10px 24px -16px rgba(34,49,106,.35)}
-.show h2{margin:0;font-family:var(--serif);font-weight:500;font-size:21px;color:var(--blue);letter-spacing:-.01em}
-.show .sub{margin:2px 0 0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.show p.d{margin:10px 0 14px;color:var(--mute);font-size:14.5px;line-height:1.45}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.shots figure{margin:0}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:27/40;object-fit:cover;border-radius:16px;background:#E9E6F2;box-shadow:0 0 0 1px var(--line)}
-.shots figcaption{font-size:12.5px;color:var(--mute);text-align:center;margin-top:6px}
-.sec{margin:26px 0 0;text-align:center;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:600}
-.sec+.links{margin-top:10px}
-footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:34px}
-@media (min-width:700px){main{padding-top:64px}}
+:root{
+  --void:#070A1C;--night:#111522;--night-2:#1B2234;--night-3:#262F46;
+  --indigo:#33478F;--indigo-hi:#5068C8;--lavender:#D4DCF7;--moon:#F4F3EF;--muted:#9AA4BD;
+  --peach:#F1A878;--peach-hi:#FFD08A;--ember:#E07B4E;
+  --fact:#6EC1FF;--feeling:#FF7FA8;--guess:#C49BFF;
+  --line:rgba(212,220,247,.12);
+  --display:"Space Grotesk",-apple-system,system-ui,sans-serif;
+  --game:"Righteous","Space Grotesk",sans-serif;
+  --serif:"Instrument Serif","New York",Georgia,serif;
+  --mx:50%;--my:50%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--void);overflow-x:clip}
+body{background:var(--void);color:var(--moon);font:17px/1.55 var(--display);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--peach);color:var(--void)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.accent{font-family:var(--serif);font-style:italic;font-weight:400;background:linear-gradient(100deg,var(--peach-hi),var(--peach) 45%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.kicker{font:600 12px/1 var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--peach)}
+.kicker::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--peach);margin-right:10px;vertical-align:2px;box-shadow:0 0 12px var(--peach)}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(38px,6vw,80px)}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:34em}
+
+/* ---------- background layers */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx) var(--my),rgba(80,104,200,.16),transparent 60%)}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(3) infinite}
+@keyframes grain{50%{transform:translate(3%,-2%)}}
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- HUD (the page is a game) */
+.hud{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(17,21,34,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 40px -10px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:8px}
+.lvl{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.lvl b{font:400 15px var(--game);color:var(--peach-hi);white-space:nowrap}
+.bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;max-width:260px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--indigo-hi),var(--peach));box-shadow:0 0 14px var(--peach);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl small{color:var(--muted);font-size:13px;white-space:nowrap}
+.coins{display:flex;align-items:center;gap:6px;font:400 16px var(--game);padding:6px 12px;border-radius:999px;background:rgba(255,208,138,.08);border:1px solid rgba(255,208,138,.2)}
+.coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F5B940 55%,#C9861E);box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
+.coins.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.2)}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn-hot{color:#2A160A;background:linear-gradient(180deg,#FFE2A6,#F6A96E);box-shadow:0 6px 0 #B35E33,0 14px 40px -8px rgba(241,168,120,.7)}
+.btn-hot:hover{box-shadow:0 6px 0 #B35E33,0 18px 60px -6px rgba(241,168,120,.95)}
+.btn-hot:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #B35E33}
+.btn-ghost{border:1px solid rgba(212,220,247,.25);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--lavender);background:rgba(255,255,255,.07)}
+.hud .btn{min-height:42px;padding:0 18px;font-size:15px}
+.apple{width:17px;height:17px;fill:currentColor}
+
+/* toast */
+.toast{position:fixed;left:50%;top:84px;z-index:60;transform:translate(-50%,-20px) scale(.96);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(27,34,52,.92);border:1px solid rgba(255,208,138,.35);box-shadow:0 20px 60px -10px rgba(241,168,120,.45);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast img{width:40px;height:40px;object-fit:contain}
+.toast b{font:400 17px var(--game);color:var(--peach-hi)}
+.toast span{color:var(--muted);font-size:14px;display:block}
+
+/* ---------- hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;width:100%}
+.hero h1{font-size:clamp(52px,8.4vw,124px);margin:22px 0 26px}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .22em 0;margin-bottom:-.14em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.stage{position:relative;height:640px;perspective:1200px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out}
+.orb{position:absolute;left:50%;top:44%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,#FFF3DC 0%,#FFD08A 14%,rgba(241,168,120,.55) 34%,rgba(241,168,120,0) 68%);filter:blur(4px);animation:pulse 5s ease-in-out infinite;transform:translateZ(-120px)}
+@keyframes pulse{50%{transform:translateZ(-120px) scale(1.12);opacity:.85}}
+.ring{position:absolute;left:50%;top:44%;width:560px;height:180px;margin:-90px 0 0 -280px;border-radius:50%;border:2px solid rgba(255,208,138,.35);transform:translateZ(-60px) rotateX(70deg) rotateZ(-14deg);box-shadow:0 0 30px rgba(241,168,120,.25)}
+.phone{position:absolute;width:270px;border-radius:46px;padding:9px;background:linear-gradient(160deg,#2b3147,#0c0f1a);box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone img{border-radius:38px;width:100%}
+.stage .p1{left:2%;top:70px;transform:translateZ(20px) rotateZ(-8deg)}
+.stage .p2{right:0;top:10px;transform:translateZ(80px) rotateZ(5deg)}
+.stage .duck{position:absolute;width:170px;left:36%;bottom:-10px;transform:translateZ(150px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.6));animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:40px;background:linear-gradient(var(--peach),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee */
+.marquee{position:relative;z-index:2;border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:20px -20px}
+.track{display:flex;gap:44px;width:max-content;animation:slide 32s linear infinite;font:400 clamp(22px,3vw,34px) var(--game);white-space:nowrap}
+.track span{display:flex;align-items:center;gap:44px}
+.track span::after{content:"✦";color:var(--peach);font-size:.7em}
+.t-fact{color:var(--fact)}.t-feel{color:var(--feeling)}.t-guess{color:var(--guess)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- play */
+.play{padding:140px 0 120px}
+.play .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+.play h2{margin:18px 0 22px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}
+.door{padding:16px 14px;border-radius:18px;border:1.5px solid;background:rgba(255,255,255,.03);transition:transform .3s,background .3s}
+.door:hover{transform:translateY(-4px);background:rgba(255,255,255,.07)}
+.door b{display:block;font:400 22px var(--game)}
+.door small{color:var(--muted);font-size:13px}
+.door.f{border-color:var(--fact)}.door.f b{color:var(--fact)}
+.door.e{border-color:var(--feeling)}.door.e b{color:var(--feeling)}
+.door.g{border-color:var(--guess)}.door.g b{color:var(--guess)}
+.missions{border-radius:24px;padding:20px;background:linear-gradient(180deg,rgba(38,47,70,.6),rgba(27,34,52,.4));border:1px solid var(--line)}
+.missions h3{font:400 18px var(--game);letter-spacing:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.missions h3 small{font:500 13px var(--display);color:var(--muted)}
+.m{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;transition:opacity .3s}
+.m .chk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(212,220,247,.3);display:grid;place-items:center;transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.m .rw{margin-left:auto;font:400 14px var(--game);color:var(--peach-hi);white-space:nowrap}
+.m.done .chk{background:#38654F;border-color:#7FC6A0;transform:scale(1.1)}
+.m.done .chk::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.m.done span{color:var(--muted);text-decoration:line-through}
+.console{position:relative;display:flex;justify-content:center}
+.console::before{content:"";position:absolute;inset:-60px;background:radial-gradient(circle,rgba(80,104,200,.35),transparent 65%);filter:blur(20px)}
+.device{position:relative;width:min(390px,100%);aspect-ratio:390/780;border-radius:54px;padding:12px;background:conic-gradient(from var(--ang,0deg),#FFD08A,#5068C8,#FF7FA8,#C49BFF,#6EC1FF,#FFD08A);animation:spin 6s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.device::after{content:"";position:absolute;inset:3px;border-radius:51px;background:#05070f;z-index:0}
+.screen{position:relative;z-index:1;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#0b0d22}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+.insert{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;background:radial-gradient(circle at 50% 38%,rgba(241,168,120,.35),transparent 55%),linear-gradient(180deg,#1a1d4d,#0b0d22);transition:opacity .5s}
+.insert.gone{opacity:0;pointer-events:none}
+.insert img.logo{width:200px;filter:drop-shadow(0 10px 30px rgba(241,168,120,.5))}
+.insert .big{font:400 clamp(44px,6vw,60px)/.95 var(--game);background:linear-gradient(180deg,#FFF6E0,#F6A96E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.insert p{color:var(--lavender);font-size:15px}
+.blink{animation:blink 1.2s steps(2) infinite;font:400 14px var(--game);letter-spacing:.2em;color:var(--peach-hi)}
+@keyframes blink{50%{opacity:.2}}
+.result{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px;background:rgba(7,10,28,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s}
+.result.show{opacity:1;pointer-events:auto}
+.result img{width:120px;animation:bob 3s ease-in-out infinite}
+.result .score{font:400 64px/1 var(--game);color:var(--peach-hi);text-shadow:0 0 30px rgba(241,168,120,.6)}
+.result p{color:var(--lavender);font-size:15px;max-width:16em}
+.result .row{display:flex;flex-direction:column;gap:10px;width:100%;max-width:260px;margin-top:6px}
+
+/* ---------- horizontal journey */
+.journey{position:relative;height:420vh}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.journey header{padding:0 20px;max-width:1200px;margin:0 auto 34px;width:100%}
+.lane{display:flex;gap:28px;padding:0 max(20px,calc((100vw - 1200px)/2));will-change:transform}
+.panel{flex:none;width:min(860px,86vw);height:min(560px,64vh);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:40px;border-radius:36px;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(38,47,70,.75),rgba(17,21,34,.75));border:1px solid var(--line)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--c,var(--peach)),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.panel .num{font:400 15px var(--game);color:var(--c,var(--peach));letter-spacing:.1em}
+.panel h3{font-size:clamp(32px,4vw,54px);margin:14px 0 16px}
+.panel p{color:var(--muted);max-width:24em}
+.panel .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{padding:7px 13px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--lavender)}
+.panel .shot{width:230px;height:100%;display:flex;align-items:center}
+.panel .shot .phone{position:relative;width:230px;border-radius:38px;padding:7px}
+.panel .shot .phone img{border-radius:32px}
+.panel .glow{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--c,var(--peach)),transparent 65%);opacity:.18}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:30px}
+.dots i{width:28px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.dots i b{position:absolute;inset:0;background:var(--peach);transform:scaleX(0);transform-origin:left}
+
+/* ---------- science */
+.science{padding:140px 0}
+.science .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.card{position:relative;padding:30px;border-radius:28px;background:rgba(27,34,52,.6);border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s}
+.card:hover{border-color:rgba(255,208,138,.4)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--cx,50%) var(--cy,50%),rgba(255,208,138,.12),transparent 50%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card .big{font:400 58px/1 var(--game);color:var(--peach-hi);margin-bottom:18px}
+.card h3{font-size:22px;letter-spacing:-.01em;margin-bottom:10px;line-height:1.2}
+.card p{color:var(--muted);font-size:15px}
+.card cite{display:block;margin-top:18px;font-style:normal;font-size:13px;color:var(--peach)}
+.card cite a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- final */
+.final{position:relative;padding:160px 0 140px;text-align:center;overflow:hidden}
+.final .sun{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,208,138,.55),rgba(241,168,120,.18) 30%,transparent 62%);transform:scale(var(--sun,.4));transition:transform .2s linear;pointer-events:none}
+.final img.duck{width:190px;margin:0 auto 30px;position:relative;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.final h2{position:relative;max-width:12em;margin:0 auto}
+.final .lead{position:relative;margin:22px auto 40px}
+.final .ctas{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a:hover{color:var(--moon)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- mobile */
+@media (max-width:900px){
+  .hud{gap:8px;padding:6px 6px 6px 10px}
+  .brand span,.lvl small{display:none}
+  .bar{max-width:none}
+  .hero{padding-top:100px}
+  .hero .wrap,.play .wrap{grid-template-columns:1fr}
+  .stage{height:470px;max-width:400px;margin:10px auto 0;width:100%}
+  .phone{width:200px;border-radius:36px;padding:7px}.phone img{border-radius:30px}
+  .stage .p1{left:0;top:50px}.stage .p2{right:0}
+  .stage .duck{width:120px;left:34%}
+  .orb{width:320px;height:320px;margin:-160px 0 0 -160px}
+  .ring{width:380px;height:120px;margin:-60px 0 0 -190px}
+  .play{padding:90px 0}
+  .play .console{order:-1}
+  .device{width:min(360px,100%)}
+  .journey{height:auto}
+  .sticky{position:relative;height:auto;padding:80px 0}
+  .lane{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;transform:none!important;scrollbar-width:none}
+  .lane::-webkit-scrollbar{display:none}
+  .panel{scroll-snap-align:center;grid-template-columns:1fr;height:auto;padding:28px;width:84vw}
+  .panel .shot{width:100%;justify-content:center}
+  .panel .shot .phone{width:200px}
+  .dots{display:none}
+  .science{padding:90px 0}
+  .science .grid{grid-template-columns:1fr}
+  .final{padding:110px 0}
+  .final .sun{width:600px;height:600px;margin:-300px 0 0 -300px}
+}
+@media (max-width:420px){.hud .btn{padding:0 14px}.hud .btn .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .w>span{transform:none}.rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <img class="avatar" src="assets/avatar.webp" alt="Chris Chan" width="112" height="112" fetchpriority="high">
-    <h1>Chris Chan</h1>
-    <span class="role">Game Designer · Product Specialist</span>
-    <p class="tag">Mobile games and gamified learning, with a product background. I designed the game layer of Your Light, live on the App Store and Google Play.</p>
-  </section>
-  <div class="social" role="group" aria-label="Social links">
-    <a href="https://t.me/Christopherjordan" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-    <a href="https://x.com/jordanchris369" target="_blank" rel="noopener" aria-label="X"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#000000" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-    <a href="https://wa.me/60183969651?text=Hi%20Chris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20chat%20about%20a%20role." target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
-    <a href="mailto:chanyenqi018@gmail.com" aria-label="Email"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+<canvas id="stars"></canvas>
+<div class="aura"></div>
+<div class="grain"></div>
+
+<!-- HUD: the visitor levels up as they explore -->
+<div class="hud" role="banner">
+  <a class="brand" href="#top"><img src="assets/your-light-icon.png" alt=""><span>Your Light</span></a>
+  <div class="lvl" aria-label="Your progress on this page">
+    <b id="lvlNum">LV 1</b><div class="bar"><i id="expBar"></i></div><small id="expTxt">0 / 100 EXP</small>
   </div>
-  <nav class="links" aria-label="Résumés">
-    <a class="btn primary" href="assets/Chris_Chan_Resume_Game_Designer.pdf"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#33478F" d="M7.5 7h9a5.5 5.5 0 0 1 5.4 6.5l-.7 4A2.9 2.9 0 0 1 16 19l-2.2-2.5h-3.6L8 19a2.9 2.9 0 0 1-5.2-1.5l-.7-4A5.5 5.5 0 0 1 7.5 7zm0 3v1.6H5.9v1.5h1.6v1.6H9v-1.6h1.6v-1.5H9V10H7.5zm8.6.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2 2.1a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></span><span class="lbl"><b>Game Designer resume</b><small>PDF · Mobile &amp; gamification</small></span></a>
-    <a class="btn" href="assets/Chris-Chan-Resume.pdf"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#33478F" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM7 13h10v1.6H7V13zm0 3.4h10V18H7v-1.6z"/></svg></span><span class="lbl"><b>Product resume</b><small>PDF · Product Specialist</small></span></a>
-  </nav>
-  <section class="show" aria-labelledby="show-h">
-    <h2 id="show-h">Orbit Dash</h2>
-    <p class="sub">Your Light 1.2 · in TestFlight</p>
-    <p class="d">A space runner where you sort everyday thoughts into Fact, Feeling or Guess, set inside Duck Town, a small open world with a live 3D duck.</p>
-    <div class="shots">
-      <figure><img src="assets/orbit-dash.webp" alt="Orbit Dash mid-run: a thought card above Fact, Feeling and Guess gates" width="540" height="800" loading="lazy" decoding="async"><figcaption>Orbit Dash run</figcaption></figure>
-      <figure><img src="assets/duck-town.webp" alt="Duck Town: the 3D duck by the Central Park fountain" width="540" height="800" loading="lazy" decoding="async"><figcaption>Duck Town</figcaption></figure>
+  <div class="coins" id="coins" aria-label="Coins"><span class="coin"></span><span id="coinNum">0</span></div>
+  <a class="btn btn-hot dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl"><svg class="apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="lbl">Get the app</span></a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img src="assets/still-star.webp" alt=""><div><b id="toastT">Level up!</b><span id="toastS"></span></div></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker rv">Your Light · Small steps</div>
+      <h1 aria-label="Move toward your dream, one small step at a time.">
+        <span class="w"><span style="animation-delay:.05s">Move</span></span>
+        <span class="w"><span style="animation-delay:.12s">toward</span></span>
+        <span class="w"><span style="animation-delay:.19s">your</span></span>
+        <span class="w"><span style="animation-delay:.26s">dream,</span></span>
+        <span class="w"><span class="accent" style="animation-delay:.4s">one small step</span></span>
+        <span class="w"><span class="accent" style="animation-delay:.5s">at a time.</span></span>
+      </h1>
+      <p class="lead rv">One doable step a day. A game that trains your mind. Friends who cheer you on. Your Light makes the big things small, kindly.</p>
+      <div class="ctas rv">
+        <a class="btn btn-hot magnet" href="#play">▶&nbsp; Play Orbit Dash now</a>
+        <a class="btn btn-ghost magnet dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl"><svg class="apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download free</a>
+      </div>
     </div>
-  </section>
-  <p class="sec">Your Light · live now</p>
-  <nav class="links" aria-label="More links">
-    <a class="btn" href="https://apps.apple.com/my/app/your-light-small-steps/id6811325600" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#111" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.3-.9-2.3-3.7zM14.2 5.6c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2.1-.5 2.8-1.3z"/></svg></span><b>Get Your Light on the App Store</b></a>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.warrioryenqi.yourlight" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#34A853" d="M4 3.2 13.6 12 4 20.8c-.3-.2-.5-.6-.5-1V4.2c0-.4.2-.8.5-1z"/><path fill="#FBBC04" d="m16.9 15.2-3.3-3.2 3.3-3.2 3.7 2.1c1 .6 1 1.6 0 2.2z"/><path fill="#EA4335" d="M13.6 12 4 20.8c.3.2.8.2 1.2 0l11.7-5.6z"/><path fill="#4285F4" d="M13.6 12 16.9 8.8 5.2 3.2C4.8 3 4.3 3 4 3.2z"/></svg></span><b>Get Your Light on Google Play</b></a>
-  </nav>
-  <p class="sec">Portfolio &amp; profiles</p>
-  <nav class="links" aria-label="Profiles">
-    <a class="btn" href="https://www.behance.net/jordanchanyenqi" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#1769FF" d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></span><b>My Portfolio on Behance</b></a>
-    <a class="btn" href="https://www.linkedin.com/in/chrischan98/" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><b>Connect me on LinkedIn</b></a>
-    <a class="btn" href="https://github.com/chanyenqi018-ui" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><b>My GitHub Profile</b></a>
-  </nav>
-  <footer>© 2026 Chris Chan · Malaysia</footer>
+    <div class="stage" id="stage">
+      <div class="tilt" id="tilt">
+        <div class="orb"></div><div class="ring"></div>
+        <div class="phone p1"><img src="screens/duck-town.png" alt="Duck Town in Your Light"></div>
+        <div class="phone p2"><img src="screens/today.png" alt="Today's small step, done, earning a baby light"></div>
+        <img class="duck" src="assets/still-sage.webp" alt="Duck, the Your Light mascot">
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to level up<i></i></div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span class="t-fact">Fact</span><span class="t-feel">Feeling</span><span class="t-guess">Guess</span><span>One small step</span><span>Baby lights</span><span>Duck Town</span><span>Daily missions</span><span>Level up</span>
+  <span class="t-fact">Fact</span><span class="t-feel">Feeling</span><span class="t-guess">Guess</span><span>One small step</span><span>Baby lights</span><span>Duck Town</span><span>Daily missions</span><span>Level up</span>
+</div></div>
+
+<main>
+<section class="play" id="play" data-xp="play-seen">
+  <div class="wrap">
+    <div>
+      <div class="kicker rv">Play · right here</div>
+      <h2 class="rv">Fact, feeling <span class="accent">or guess?</span></h2>
+      <p class="lead rv">Fly your rocket through the right door. Orbit Dash trains one real skill: telling what happened from what you feel and what you fear. Swipe, or use your arrow keys.</p>
+      <div class="doors rv">
+        <div class="door f"><b>Fact</b><small>can be checked</small></div>
+        <div class="door e"><b>Feeling</b><small>inside you</small></div>
+        <div class="door g"><b>Guess</b><small>not sure yet</small></div>
+      </div>
+      <div class="missions rv" aria-label="Missions on this page">
+        <h3>Today's missions <small id="mCount">0 / 4</small></h3>
+        <div class="m" id="m-explore"><i class="chk"></i><span>Explore the page</span><em class="rw">+20 EXP</em></div>
+        <div class="m" id="m-play"><i class="chk"></i><span>Play one round</span><em class="rw">+50 EXP</em></div>
+        <div class="m" id="m-score"><i class="chk"></i><span>Score 1,000 points</span><em class="rw">+40 EXP</em></div>
+        <div class="m" id="m-dl"><i class="chk"></i><span>Get the app, keep your level</span><em class="rw">+100 EXP</em></div>
+      </div>
+    </div>
+    <div class="console rv">
+      <div class="device"><div class="screen">
+        <iframe id="game" title="Orbit Dash, playable" loading="lazy" allow="autoplay"></iframe>
+        <button class="insert" id="insert" aria-label="Start Orbit Dash">
+          <img class="logo" src="assets/still-star.webp" alt="">
+          <div class="big">Orbit<br>Dash</div>
+          <p>Free to play. Sound on for the full ride.</p>
+          <div class="blink">TAP TO START</div>
+        </button>
+        <div class="result" id="result" role="dialog" aria-label="Round over">
+          <img src="assets/still-sage.webp" alt="">
+          <div class="kicker" id="rKick">Round over</div>
+          <div class="score" id="rScore">0</div>
+          <p id="rMsg">Nice flying. In the app this round earns EXP, coins and today's baby light.</p>
+          <div class="row">
+            <a class="btn btn-hot dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl">Keep my progress: get the app</a>
+            <button class="btn btn-ghost" id="again">Play again</button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="journey" id="journey">
+  <div class="sticky">
+    <header>
+      <div class="kicker">Inside the app</div>
+      <h2 style="margin-top:16px">Every day, <span class="accent">a little brighter.</span></h2>
+    </header>
+    <div class="lane" id="lane">
+      <article class="panel" style="--c:#FFD08A"><div class="glow"></div>
+        <div><div class="num">01 · TODAY</div><h3>One small step a day.</h3><p>Wipe one small surface. Put one dish by the sink. A step you can do in a minute, and it earns you a baby light.</p>
+          <div class="chips"><span class="chip">One card a day</span><span class="chip">Baby lights</span><span class="chip">Missing a day never undoes progress</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/today.png" alt="Today screen" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#6EC1FF"><div class="glow"></div>
+        <div><div class="num">02 · MISSIONS</div><h3>Level up, gently.</h3><p>Daily missions earn EXP and coins. Hit score goals and watch your duck climb, level by level.</p>
+          <div class="chips"><span class="chip">EXP</span><span class="chip">Coins</span><span class="chip">Score goals</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/missions.png" alt="Today's missions screen" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#7FC6A0"><div class="glow"></div>
+        <div><div class="num">03 · DUCK TOWN</div><h3>A town to wander.</h3><p>Walk Duck around Central Park, open the phone for games, the shop and the map. It even dresses up for the season.</p>
+          <div class="chips"><span class="chip">Orbit Dash</span><span class="chip">Shop</span><span class="chip">Map</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/games.png" alt="Duck Town game phone" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#FF7FA8"><div class="glow"></div>
+        <div><div class="num">04 · FRIENDS</div><h3>Small things, together.</h3><p>Share a small win, cheer a friend's, duel them in Orbit Dash, and join the Small Steps Circle.</p>
+          <div class="chips"><span class="chip">Duel a friend</span><span class="chip">Global Match</span><span class="chip">Community</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/friends.png" alt="Friends screen" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#C49BFF"><div class="glow"></div>
+        <div><div class="num">05 · SUPER LIGHT</div><h3>What feels heavy? Let's make it smaller.</h3><p>Tell Super Light, your dream helper, one thing on your mind. It turns it into a few steps, and always ends with one you can do now.</p>
+          <div class="chips"><span class="chip">Add your dream</span><span class="chip">7-day free trial</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/your-light.png" alt="Super Light screen" loading="lazy"></div></div></article>
+    </div>
+    <div class="dots" id="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</section>
+
+<section class="science" id="science" data-xp="science">
+  <div class="wrap">
+    <div class="kicker rv">Why small steps work</div>
+    <h2 class="rv" style="margin-top:16px">Built on <span class="accent">real science.</span></h2>
+    <div class="grid">
+      <div class="card rv tiltcard"><div class="big">01</div><h3>Progress fuels motivation</h3><p>Of everything that lifted people's mood and drive at work, making progress on meaningful work came first, even small progress.</p><cite><a href="https://hbr.org/2011/05/the-power-of-small-wins" target="_blank" rel="noopener">Amabile &amp; Kramer, 2011 · Harvard Business Review</a></cite></div>
+      <div class="card rv tiltcard"><div class="big">02</div><h3>A plan makes action likelier</h3><p>Deciding when and where you'll act ("if X, then I'll do Y") had a medium-to-large effect on reaching goals across 94 studies.</p><cite><a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noopener">Gollwitzer &amp; Sheeran, 2006 · Adv. Exp. Social Psychology</a></cite></div>
+      <div class="card rv tiltcard"><div class="big">03</div><h3>Missing a day is okay</h3><p>Missing one chance to do a new habit did not stop people from forming it. Repetition over time is what counts.</p><cite><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al., 2010 · European Journal of Social Psychology</a></cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="download" data-xp="final">
+  <div class="sun" id="sun"></div>
+  <div class="wrap">
+    <img class="duck rv" src="assets/still-star.webp" alt="">
+    <h2 class="rv">Your dream starts <span class="accent">with one small step.</span></h2>
+    <p class="lead rv">Your Light helps you move toward your dream, one small step at a time. Free to start on iPhone.</p>
+    <div class="ctas rv">
+      <a class="btn btn-hot magnet dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl"><svg class="apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download on the App Store</a>
+      <a class="btn btn-ghost magnet" href="#play">Play one more round</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer><div class="wrap"><span>© 2026 Your Light</span><span><a href="privacy/">Privacy</a> · <a href="terms/">Terms</a> · <a href="support/">Support</a></span></div></footer>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k, d) { try { const v = localStorage.getItem('yl-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('yl-' + k, JSON.stringify(v)); } catch (e) {} } };
+
+/* ---------- starfield with scroll warp */
+const cv = $('#stars'), cx = cv.getContext('2d');
+let W, H, DPR, stars = [], warp = 0, lastY = scrollY;
+function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  stars = Array.from({ length: Math.round(innerWidth * innerHeight / 5000) }, () => ({ x: (Math.random() - .5) * W, y: (Math.random() - .5) * H, z: Math.random() * W, c: Math.random() < .12 ? '255,208,138' : '212,220,247' })); }
+size(); addEventListener('resize', size);
+let px = 0, py = 0, tx = 0, ty = 0;
+function frame() {
+  const dy = scrollY - lastY; lastY = scrollY; warp += (Math.min(Math.abs(dy), 80) / 80 * 18 - warp) * .08;
+  px += (tx - px) * .05; py += (ty - py) * .05;
+  cx.clearRect(0, 0, W, H);
+  const sp = 0.6 + warp;
+  for (const s of stars) {
+    const pz = s.z; s.z -= sp * DPR; if (s.z < 1) { s.z = W; s.x = (Math.random() - .5) * W; s.y = (Math.random() - .5) * H; continue; }
+    const k = W * .5 / s.z, x = s.x * k + W / 2 + px * DPR * (1 - s.z / W) * 40, y = s.y * k + H / 2 + py * DPR * (1 - s.z / W) * 40;
+    const k2 = W * .5 / pz, x2 = s.x * k2 + W / 2, y2 = s.y * k2 + H / 2;
+    const a = Math.min(1, (1 - s.z / W) * 1.4), r = Math.max(.4, (1 - s.z / W) * 1.8) * DPR;
+    cx.strokeStyle = `rgba(${s.c},${a})`; cx.lineWidth = r; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(warp > 1 ? x2 + (x - x2) * -warp * .15 : x + .1, warp > 1 ? y2 + (y - y2) * -warp * .15 : y + .1); cx.stroke();
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+frame();
+
+/* ---------- cursor aura, hero tilt, magnetic buttons */
+addEventListener('pointermove', e => {
+  document.documentElement.style.setProperty('--mx', e.clientX + 'px'); document.documentElement.style.setProperty('--my', e.clientY + 'px');
+  tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5;
+  if (fine && !reduce) $('#tilt').style.transform = `rotateY(${tx * 16}deg) rotateX(${-ty * 12}deg)`;
+});
+if (fine && !reduce) $$('.magnet').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+  b.addEventListener('pointerleave', () => b.style.transform = '');
+});
+if (fine && !reduce) $$('.tiltcard').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--cx', x * 100 + '%'); c.style.setProperty('--cy', y * 100 + '%'); c.style.transform = `perspective(800px) rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg)`; });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+
+/* ---------- reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(el => io.observe(el));
+
+/* ---------- the page is a game: EXP, levels, coins, missions */
+const LV = [0, 100, 250, 450];
+let xp = store.get('xp', 0), coins = store.get('coins', 0), done = store.get('done', {});
+function lvlOf(x) { let l = 1; for (let i = 1; i < LV.length; i++) if (x >= LV[i]) l = i + 1; return Math.min(l, LV.length); }
+function hud(anim) {
+  const l = lvlOf(xp), lo = LV[l - 1], hi = LV[l] ?? LV[LV.length - 1] + 200;
+  $('#lvlNum').textContent = 'LV ' + l; $('#expBar').style.width = Math.min(100, (xp - lo) / (hi - lo) * 100) + '%';
+  $('#expTxt').textContent = `${xp - lo} / ${hi - lo} EXP`; $('#coinNum').textContent = coins;
+  if (anim) { const c = $('#coins'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+  const n = Object.keys(done).filter(k => ['explore', 'play', 'score', 'dl'].includes(k)).length; $('#mCount').textContent = n + ' / 4';
+  ['explore', 'play', 'score', 'dl'].forEach(k => $('#m-' + k).classList.toggle('done', !!done[k]));
+}
+let tt; function toast(t, s) { $('#toastT').textContent = t; $('#toastS').textContent = s; const el = $('#toast'); el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); }
+function gain(key, amount, coin, label) {
+  if (done[key]) return; done[key] = 1; const before = lvlOf(xp); xp += amount; coins += coin;
+  store.set('xp', xp); store.set('coins', coins); store.set('done', done); hud(true);
+  const after = lvlOf(xp);
+  if (after > before) toast('Level ' + after + '!', label + ' · +' + amount + ' EXP'); else toast('+' + amount + ' EXP', label);
+}
+hud(false);
+// scroll milestones
+const sections = { 'play-seen': ['Found the game', 10, 2], science: ['Read the science', 10, 2], final: ['Reached the end', 10, 2] };
+const so = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const k = e.target.dataset.xp, s = sections[k]; gain('s-' + k, s[1], s[2], s[0]);
+  if (done['s-play-seen'] && done['s-science']) gain('explore', 20, 5, 'Mission: explore the page'); }), { threshold: .35 });
+$$('[data-xp]').forEach(el => so.observe(el));
+$$('[data-mission="dl"]').forEach(a => a.addEventListener('click', () => gain('dl', 100, 20, 'Mission: get the app')));
+
+/* ---------- playable Orbit Dash */
+const frameEl = $('#game'), insert = $('#insert'), result = $('#result');
+insert.addEventListener('click', () => {
+  if (!frameEl.src) frameEl.src = 'play/orbit-dash.html';
+  insert.classList.add('gone'); frameEl.focus();
+});
+addEventListener('message', e => {
+  const d = e.data; if (!d || d.src !== 'orbit-dash') return;
+  if (d.type === 'start') result.classList.remove('show');
+  if (d.type === 'over') {
+    gain('play', 50, 10, 'Mission: play one round');
+    if (d.score >= 1000) gain('score', 40, 10, 'Mission: score 1,000');
+    $('#rScore').textContent = d.score.toLocaleString();
+    $('#rKick').textContent = d.score > 0 && d.score >= d.best ? 'New best!' : 'Round over';
+    $('#rMsg').textContent = d.score >= 1000 ? 'That is real skill. In the app, duel a friend or join a Global Match, and every first round of the day earns a baby light.' : 'Nice flying. In the app this round earns EXP, coins and today\'s baby light. You can also duel your friends.';
+    setTimeout(() => result.classList.add('show'), 700);
+  }
+});
+$('#again').addEventListener('click', () => { result.classList.remove('show'); frameEl.focus(); });
+
+/* ---------- horizontal journey (desktop) */
+const jr = $('#journey'), lane = $('#lane'), dots = $$('#dots b');
+function journey() {
+  if (innerWidth <= 900) return;
+  const r = jr.getBoundingClientRect(), total = jr.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
+  const max = lane.scrollWidth - innerWidth; lane.style.transform = `translate3d(${-p * max}px,0,0)`;
+  dots.forEach((d, i) => { const seg = Math.min(1, Math.max(0, p * dots.length - i)); d.style.transform = `scaleX(${seg})`; });
+}
+/* ---------- final sun grows as you arrive */
+function sun() { const r = $('#download').getBoundingClientRect(), p = 1 - Math.min(1, Math.max(0, r.top / innerHeight)); $('#sun').style.setProperty('--sun', (.4 + p * .8).toFixed(3)); }
+addEventListener('scroll', () => { journey(); sun(); }, { passive: true }); addEventListener('resize', journey); journey(); sun();
+})();
+</script>
 </body>
 </html>
