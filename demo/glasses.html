@@ -22,6 +22,8 @@ button{font:600 16px var(--sans);border:0;border-radius:999px;cursor:pointer}
 .view{position:relative;flex:1;min-height:0;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#3D55A6,#26356C);color:#fff}
 video,#marks{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity 240ms var(--ease)}
 .view.on video,.view.on #marks{opacity:1}
+.view.rear video,.view.rear #marks{transform:none}
+.quiet[aria-pressed="true"]{background:var(--warm);color:var(--accent)}
 .top,.bottom{position:absolute;left:12px;right:12px;text-align:center;border-radius:20px;background:#18213ACC;padding:10px 14px}
 .top{top:12px}
 .bottom{bottom:12px}
@@ -58,6 +60,7 @@ video,#marks{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;t
   <div class="actions">
     <button type="button" class="primary" id="go">Start</button>
     <button type="button" class="quiet" id="self" disabled>I did it</button>
+    <button type="button" class="quiet" id="wear" aria-pressed="false">Wear it like glasses</button>
   </div>
   <p class="foot">The picture and sound stay on your device. A concept demo, not yet on real glasses. <a href="./">Watch demo</a></p>
 </main>
@@ -73,7 +76,7 @@ const STEPS = {
 };
 const $ = id => document.getElementById(id);
 const video = $('video'), marks = $('marks'), ink = marks.getContext('2d');
-let key = 'fingers', run = 0, stream = null, audio = null, done = false;
+let key = 'fingers', run = 0, stream = null, audio = null, done = false, wear = false, awake = null;
 const models = {};
 
 const say = text => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; speechSynthesis.speak(u); };
@@ -92,6 +95,7 @@ function stop() {
   run += 1;
   stream?.getTracks().forEach(track => track.stop()); stream = null;
   audio?.close(); audio = null;
+  awake?.release().catch(() => {}); awake = null;
   video.srcObject = null; ink.clearRect(0, 0, marks.width, marks.height);
   $('view').classList.remove('on');
 }
@@ -126,14 +130,16 @@ function dots(points) {
 async function start() {
   reset();
   const mine = run, step = STEPS[key];
-  say(step.title + '. ' + step.hint + '.');
+  say((wear ? 'Put your phone in your shirt pocket, camera facing out. ' : '') + step.title + '. ' + step.hint + '.');
   if (!step.model) { audio = new AudioContext(); audio.resume(); }
   $('go').disabled = true; $('go').textContent = 'Getting ready…'; $('self').disabled = false;
   let model = null;
   try {
-    const media = await navigator.mediaDevices.getUserMedia(step.model ? { video: { facingMode: 'user' } } : { audio: true, video: { facingMode: 'user' } });
+    const facingMode = wear ? 'environment' : 'user';
+    const media = await navigator.mediaDevices.getUserMedia(step.model ? { video: { facingMode } } : { audio: true, video: { facingMode } });
     if (mine !== run) return media.getTracks().forEach(track => track.stop());
     stream = media; video.srcObject = media; await video.play(); $('view').classList.add('on');
+    if (wear) navigator.wakeLock?.request('screen').then(lock => { if (mine === run) awake = lock; else lock.release(); }).catch(() => {});
     if (step.model) model = await loadModel(step.model);
   } catch (error) {
     if (mine !== run) return;
@@ -197,6 +203,13 @@ function share() {
 
 $('go').onclick = () => done ? share() : stream ? reset() : start();
 $('self').onclick = () => win(false);
+$('wear').onclick = () => {
+  wear = !wear;
+  $('wear').setAttribute('aria-pressed', String(wear));
+  $('wear').textContent = wear ? 'Wearing it: back camera, I talk to you' : 'Wear it like glasses';
+  $('view').classList.toggle('rear', wear);
+  reset();
+};
 document.querySelectorAll('[data-step]').forEach(button => { button.onclick = () => {
   key = button.dataset.step;
   document.querySelectorAll('[data-step]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
