@@ -42,10 +42,11 @@ video,#marks{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;t
 <body>
 <main>
   <h1>Your glasses see it. <em>You level up.</em></h1>
-  <div class="picks" role="group" aria-label="Your dream">
-    <button type="button" data-step="fingers" aria-pressed="true">Play guitar</button>
-    <button type="button" data-step="squats" aria-pressed="false">Get stronger</button>
-    <button type="button" data-step="speak" aria-pressed="false">Speak up</button>
+  <p class="foot">Any baby step. Three ways your glasses can notice it:</p>
+  <div class="picks" role="group" aria-label="How it is noticed">
+    <button type="button" data-step="fingers" aria-pressed="true">Hands</button>
+    <button type="button" data-step="squats" aria-pressed="false">Movement</button>
+    <button type="button" data-step="speak" aria-pressed="false">Voice</button>
   </div>
   <div class="view" id="view">
     <video id="video" playsinline muted></video>
@@ -66,9 +67,9 @@ import { fingerTaps, squats, voiceSeconds } from './glasses-logic.js';
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODELS = 'https://storage.googleapis.com/mediapipe-models';
 const STEPS = {
-  fingers: { title: 'Warm up your playing hand', hint: 'Touch your thumb to each finger, twice', goal: 8, unit: 'touches', see: 'Glasses can see this: your own hand', make: () => fingerTaps(8), model: 'hand' },
-  squats: { title: 'Do 5 slow squats', hint: 'Stand back, down and up, slowly', goal: 5, unit: 'squats', see: 'Uses a phone camera: glasses cannot see your own body', make: () => squats(5), model: 'body' },
-  speak: { title: 'Say your dream out loud', hint: 'One sentence about where you are going', goal: 5, unit: 'seconds', see: 'Glasses can hear this', make: () => voiceSeconds(5), model: null },
+  fingers: { title: 'A step you do with your hands', hint: 'Touch your thumb to each finger, twice', goal: 8, unit: 'touches', see: 'Glasses can see this: your own hand', make: () => fingerTaps(8), model: 'hand' },
+  squats: { title: 'A step you do by moving', hint: '5 slow squats, standing back', goal: 5, unit: 'squats', see: 'Uses a phone camera: glasses cannot see your own body', make: () => squats(5), model: 'body' },
+  speak: { title: 'A step you say out loud', hint: 'One sentence about where you are going', goal: 5, unit: 'seconds', see: 'Glasses can hear this', make: () => voiceSeconds(5), model: null },
 };
 const $ = id => document.getElementById(id);
 const video = $('video'), marks = $('marks'), ink = marks.getContext('2d');
