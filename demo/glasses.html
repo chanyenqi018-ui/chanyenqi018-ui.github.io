@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Light: your glasses see it, you level up</title>
+<meta name="description" content="Live demo. The camera watches your hand or body, counts your baby step and gives you a baby light. The picture stays on your device.">
+<style>
+/* Brand System V3, home style. One screen: choose, do, earn. */
+:root{--canvas:#F7F6F3;--surface:#FFFFFF;--warm:#FFF1E8;--ink:#18213A;--ink2:#626C80;--action:#33478F;--peach:#F1A878;--accent:#93532E;
+--serif:ui-serif,"New York",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/22px var(--sans)}
+main{max-width:420px;margin:0 auto;height:100dvh;min-height:560px;display:flex;flex-direction:column;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+h1{font:500 24px/29px var(--serif);margin:0;text-wrap:balance}
+em{font-style:italic;color:var(--accent)}
+p{margin:0}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);border-radius:20px;padding:4px}
+button{font:600 16px var(--sans);border:0;border-radius:999px;cursor:pointer}
+.picks button{min-height:44px;border-radius:16px;background:transparent;color:var(--ink2);font-size:14px;line-height:17px;transition:background 180ms var(--ease),color 180ms var(--ease)}
+.picks button[aria-pressed="true"]{background:var(--action);color:#fff}
+.view{position:relative;flex:1;min-height:0;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#3D55A6,#26356C);color:#fff}
+video,#marks{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity 240ms var(--ease)}
+.view.on video,.view.on #marks{opacity:1}
+.top,.bottom{position:absolute;left:12px;right:12px;text-align:center;border-radius:20px;background:#18213ACC;padding:10px 14px}
+.top{top:12px}
+.bottom{bottom:12px}
+.count{font:500 44px/48px var(--serif);font-variant-numeric:tabular-nums}
+.note{font-size:13px;line-height:18px;color:#DCE1F5}
+.won{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:var(--warm);color:var(--ink);opacity:0;pointer-events:none;transition:opacity 280ms var(--ease)}
+.won.show{opacity:1;pointer-events:auto}
+.won b{font:500 28px/34px var(--serif)}
+.orb{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--peach) 60%,#F1A87800 72%)}
+.actions{display:flex;flex-direction:column;gap:4px}
+.primary{min-height:52px;background:var(--action);color:#fff}
+.quiet{min-height:44px;background:transparent;color:var(--action)}
+.quiet[disabled]{opacity:0;pointer-events:none}
+.foot{font-size:13px;line-height:18px;color:var(--ink2);text-align:center}
+.foot a{color:var(--action)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Your glasses see it. <em>You level up.</em></h1>
+  <div class="picks" role="group" aria-label="Your dream">
+    <button type="button" data-step="fingers" aria-pressed="true">Play guitar</button>
+    <button type="button" data-step="squats" aria-pressed="false">Get stronger</button>
+    <button type="button" data-step="speak" aria-pressed="false">Speak up</button>
+  </div>
+  <div class="view" id="view">
+    <video id="video" playsinline muted></video>
+    <canvas id="marks"></canvas>
+    <div class="top" aria-live="polite"><p id="title"></p><p class="note" id="hint"></p></div>
+    <div class="bottom"><p class="count" id="count"></p><p class="note" id="eye"></p></div>
+    <div class="won" id="won"><div class="orb" aria-hidden="true"></div><b>You earned a <em>baby light</em></b><p>+50 EXP · Level <span id="level">1</span></p><p class="foot" id="how"></p></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="primary" id="go">Start</button>
+    <button type="button" class="quiet" id="self" disabled>I did it</button>
+  </div>
+  <p class="foot">The picture and sound stay on your device. A concept demo, not yet on real glasses. <a href="./">Watch demo</a></p>
+</main>
+<script type="module">
+import { fingerTaps, squats, voiceSeconds } from './glasses-logic.js';
+
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODELS = 'https://storage.googleapis.com/mediapipe-models';
+const STEPS = {
+  fingers: { title: 'Warm up your playing hand', hint: 'Touch your thumb to each finger, twice', goal: 8, unit: 'touches', see: 'Glasses can see this: your own hand', make: () => fingerTaps(8), model: 'hand' },
+  squats: { title: 'Do 5 slow squats', hint: 'Stand back, down and up, slowly', goal: 5, unit: 'squats', see: 'Uses a phone camera: glasses cannot see your own body', make: () => squats(5), model: 'body' },
+  speak: { title: 'Say your dream out loud', hint: 'One sentence about where you are going', goal: 5, unit: 'seconds', see: 'Glasses can hear this', make: () => voiceSeconds(5), model: null },
+};
+const $ = id => document.getElementById(id);
+const video = $('video'), marks = $('marks'), ink = marks.getContext('2d');
+let key = 'fingers', run = 0, stream = null, audio = null, done = false;
+const models = {};
+
+const say = text => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; speechSynthesis.speak(u); };
+const exp = () => +(localStorage.getItem('yl-glasses-exp') || 0);
+
+async function loadModel(kind) {
+  if (models[kind]) return models[kind];
+  const lib = await import(MP + '/vision_bundle.mjs');
+  const files = await lib.FilesetResolver.forVisionTasks(MP + '/wasm');
+  const Task = kind === 'hand' ? lib.HandLandmarker : lib.PoseLandmarker;
+  const path = kind === 'hand' ? '/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task' : '/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+  return (models[kind] = await Task.createFromOptions(files, { baseOptions: { modelAssetPath: MODELS + path }, runningMode: 'VIDEO', ...(kind === 'hand' ? { numHands: 1 } : {}) }));
+}
+
+function stop() {
+  run += 1;
+  stream?.getTracks().forEach(track => track.stop()); stream = null;
+  audio?.close(); audio = null;
+  video.srcObject = null; ink.clearRect(0, 0, marks.width, marks.height);
+  $('view').classList.remove('on');
+}
+
+function reset() {
+  stop(); done = false;
+  const step = STEPS[key];
+  $('won').classList.remove('show');
+  $('title').textContent = step.title; $('hint').textContent = step.hint; $('eye').textContent = step.see;
+  $('count').textContent = `0 / ${step.goal}`;
+  $('go').textContent = 'Start'; $('go').disabled = false; $('self').disabled = true;
+}
+
+function win(seenByCamera) {
+  if (done) return;
+  done = true; stop();
+  const total = exp() + 50; localStorage.setItem('yl-glasses-exp', total);
+  $('level').textContent = 1 + Math.floor(total / 100);
+  $('how').textContent = seenByCamera ? (key === 'speak' ? 'Heard by your device' : 'Seen by your camera') : 'You told us, and we believe you';
+  $('won').classList.add('show');
+  $('go').textContent = 'Share my baby light'; $('go').disabled = false; $('self').disabled = true;
+  say('Well done. You earned a baby light.');
+}
+
+function dots(points) {
+  ink.clearRect(0, 0, marks.width, marks.height);
+  if (!points) return;
+  ink.fillStyle = '#F1A878'; ink.strokeStyle = '#fff'; ink.lineWidth = 2;
+  for (const p of points) { ink.beginPath(); ink.arc(p.x * marks.width, p.y * marks.height, Math.max(4, marks.width / 110), 0, 7); ink.fill(); ink.stroke(); }
+}
+
+async function start() {
+  reset();
+  const mine = run, step = STEPS[key];
+  say(step.title + '. ' + step.hint + '.');
+  if (!step.model) { audio = new AudioContext(); audio.resume(); }
+  $('go').disabled = true; $('go').textContent = 'Getting ready…'; $('self').disabled = false;
+  let model = null;
+  try {
+    const media = await navigator.mediaDevices.getUserMedia(step.model ? { video: { facingMode: 'user' } } : { audio: true, video: { facingMode: 'user' } });
+    if (mine !== run) return media.getTracks().forEach(track => track.stop());
+    stream = media; video.srcObject = media; await video.play(); $('view').classList.add('on');
+    if (step.model) model = await loadModel(step.model);
+  } catch (error) {
+    if (mine !== run) return;
+    stop(); $('self').disabled = false;
+    $('hint').textContent = error?.name === 'NotAllowedError' ? 'Camera is off. Allow it, or tap I did it.' : 'This device could not watch. Do the step, then tap I did it.';
+    $('go').textContent = 'Try again'; $('go').disabled = false;
+    return;
+  }
+  if (mine !== run) return;
+  $('go').textContent = 'Stop';  $('go').disabled = false;
+
+  let analyser = null, wave = null;
+  if (!step.model) {
+    analyser = audio.createAnalyser(); analyser.fftSize = 1024;
+    audio.createMediaStreamSource(stream).connect(analyser); wave = new Float32Array(analyser.fftSize);
+  }
+  const check = step.make();
+  let last = performance.now(), shown = 0;
+  const frame = now => {
+    if (mine !== run) return;
+    const dt = (now - last) / 1000; last = now;
+    let out = null;
+    if (video.readyState >= 2 && video.videoWidth) {
+      if (marks.width !== video.videoWidth) { marks.width = video.videoWidth; marks.height = video.videoHeight; }
+      if (model) {
+        const points = model.detectForVideo(video, now).landmarks?.[0];
+        dots(points); out = check(points, video.videoWidth / video.videoHeight);
+        $('hint').textContent = out.seen ? step.hint : (step.model === 'hand' ? 'Show me your hand' : 'Step back until I can see your feet');
+      } else if (!window.speechSynthesis?.speaking) {
+        analyser.getFloatTimeDomainData(wave);
+        out = check(Math.sqrt(wave.reduce((sum, v) => sum + v * v, 0) / wave.length), dt);
+      }
+    }
+    if (out) {
+      $('count').textContent = `${out.count} / ${step.goal}`;
+      if (out.count > shown) { shown = out.count; if (step.model && out.count < step.goal) say(String(out.count)); }
+      if (out.count >= step.goal) return win(true);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function share() {
+  const card = document.createElement('canvas'); card.width = 1080; card.height = 1920;
+  const c = card.getContext('2d');
+  c.fillStyle = '#FFF1E8'; c.fillRect(0, 0, 1080, 1920);
+  const glow = c.createRadialGradient(540, 760, 20, 540, 760, 300);
+  glow.addColorStop(0, '#fff'); glow.addColorStop(0.45, '#F1A878'); glow.addColorStop(1, '#F1A87800');
+  c.fillStyle = glow; c.fillRect(140, 360, 800, 800);
+  c.textAlign = 'center'; c.fillStyle = '#18213A'; c.font = '500 76px ui-serif, Georgia, serif';
+  c.fillText('I earned a baby light', 540, 1240);
+  c.fillStyle = '#93532E'; c.font = 'italic 500 56px ui-serif, Georgia, serif'; c.fillText(STEPS[key].title, 540, 1340);
+  c.fillStyle = '#626C80'; c.font = '44px system-ui, sans-serif'; c.fillText('Your Light: AI Baby Steps', 540, 1760);
+  card.toBlob(async blob => {
+    const file = new File([blob], 'baby-light.png', { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const link = document.createElement('a'); link.href = URL.createObjectURL(file); link.download = file.name; link.click(); URL.revokeObjectURL(link.href);
+  });
+}
+
+$('go').onclick = () => done ? share() : stream ? reset() : start();
+$('self').onclick = () => win(false);
+document.querySelectorAll('[data-step]').forEach(button => { button.onclick = () => {
+  key = button.dataset.step;
+  document.querySelectorAll('[data-step]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  reset();
+}; });
+reset();
+</script>
+</body>
+</html>
